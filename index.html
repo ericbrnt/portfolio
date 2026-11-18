@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- lang="fr" : indique la langue de la page (utile pour Google et les lecteurs d'écran) -->
+<html lang="fr">
+
+<head>
+  <!-- Encodage des caractères : permet d'afficher correctement les accents -->
+  <meta charset="UTF-8">
+  <!-- Indispensable pour que le site s'adapte aux téléphones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Description affichée dans les résultats de Google -->
+  <meta name="description" content="Portfolio photo d'Eric Bernhart">
+  <!-- Titre affiché dans l'onglet du navigateur -->
+  <title>Eric Bernhart — Photographie</title>
+  <!-- Lien vers la feuille de style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== EN-TÊTE : nom + menu ===== -->
+  <header class="site-header">
+    <h1 class="site-title">Eric Bernhart</h1>
+    <nav>
+      <ul class="menu">
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== GALERIE : la grille de photos ===== -->
+    <section id="galerie">
+      <h2>Galerie</h2>
+      <div class="grille">
+        <!--
+          Les photos viendront ici à l'étape 5, sous cette forme :
+          <img src="photos/nom-de-la-photo.jpg" alt="Description de la photo" loading="lazy">
+
+          - alt     : texte décrivant la photo (accessibilité + référencement)
+          - loading="lazy" : la photo ne se charge que quand on arrive dessus en défilant
+        -->
+        <div class="emplacement">Photo 1</div>
+        <div class="emplacement">Photo 2</div>
+        <div class="emplacement">Photo 3</div>
+        <div class="emplacement">Photo 4</div>
+        <div class="emplacement">Photo 5</div>
+        <div class="emplacement">Photo 6</div>
+      </div>
+    </section>
+
+    <!-- ===== À PROPOS ===== -->
+    <section id="a-propos">
+      <h2>À propos</h2>
+      <p>Quelques mots sur moi et ma pratique de la photographie.</p>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Pour me contacter : <a href="mailto:contact@exemple.fr">contact@exemple.fr</a></p>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="site-footer">
+    <p>© 2026 Eric Bernhart — Tous droits réservés</p>
+  </footer>
+
+</body>
+</html>
