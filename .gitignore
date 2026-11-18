@@ -1,0 +1,19 @@
+# Fichiers système Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Réglages perso de l'éditeur
+.vscode/
+
+# Photos originales haute définition (trop lourdes pour Git)
+# -> on ne versionne que les versions compressées pour le web
+originaux/
+
+# Fichiers bruts d'appareil photo
+*.CR2
+*.CR3
+*.NEF
+*.ARW
+*.DNG
+*.RAW
