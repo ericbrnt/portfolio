@@ -1,0 +1,134 @@
+/* =========================================================
+   VARIABLES : les couleurs et tailles réutilisées partout.
+   Changer une valeur ici la change sur tout le site.
+   ========================================================= */
+:root {
+  --fond: #111111;          /* fond sombre : met les photos en valeur */
+  --texte: #eeeeee;
+  --texte-doux: #999999;
+  --accent: #d4a373;        /* couleur des liens au survol */
+  --espace: 1.5rem;         /* espacement de base */
+  --largeur-max: 1200px;    /* largeur maximale du contenu */
+}
+
+/* =========================================================
+   RÉGLAGES DE BASE
+   ========================================================= */
+
+/* box-sizing : la largeur d'un élément inclut ses bordures et marges intérieures
+   (bien plus simple à calculer) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Défilement doux quand on clique sur un lien du menu */
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================================
+   EN-TÊTE
+   ========================================================= */
+.site-header {
+  display: flex;                    /* place le titre et le menu côte à côte */
+  flex-wrap: wrap;                  /* passe à la ligne sur petit écran */
+  justify-content: space-between;   /* titre à gauche, menu à droite */
+  align-items: center;
+  gap: var(--espace);
+  max-width: var(--largeur-max);
+  margin: 0 auto;                   /* centre le bloc horizontalement */
+  padding: var(--espace);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.menu {
+  display: flex;
+  gap: var(--espace);
+  margin: 0;
+  padding: 0;
+  list-style: none;                 /* enlève les puces de la liste */
+}
+
+/* =========================================================
+   CONTENU PRINCIPAL
+   ========================================================= */
+main {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 var(--espace);
+}
+
+section {
+  padding: calc(var(--espace) * 2) 0;
+}
+
+h2 {
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================================
+   GRILLE DE PHOTOS
+   auto-fill + minmax : le navigateur met autant de colonnes
+   que possible (minimum 280px chacune). Résultat : 1 colonne
+   sur téléphone, 2-3 sur tablette, 3-4 sur ordinateur,
+   sans écrire de règle spéciale pour chaque écran.
+   ========================================================= */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.grille img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;              /* format classique d'un appareil photo */
+  object-fit: cover;                /* recadre sans déformer */
+  display: block;
+}
+
+/* Cases grises temporaires, en attendant les vraies photos */
+.emplacement {
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;              /* centre le texte dans la case */
+  background: #222222;
+  color: var(--texte-doux);
+}
+
+/* =========================================================
+   PIED DE PAGE
+   ========================================================= */
+.site-footer {
+  padding: var(--espace);
+  text-align: center;
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+}
