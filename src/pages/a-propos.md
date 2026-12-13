@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Markdown.astro
 title: À propos
-ordre: 5
+ordre: 6
 ---
 
 Texte provisoire de présentation.

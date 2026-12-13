@@ -4,6 +4,7 @@ const parOrdre = <T extends { data: { ordre: number } }>(a: T, b: T) => a.data.o
 
 export const toutesLesPhotos = async () => (await getCollection('photos')).sort(parOrdre);
 export const toutesLesVideos = async () => (await getCollection('videos')).sort(parOrdre);
+export const photosDrone = async () => (await toutesLesPhotos()).filter((p) => p.data.categorie === 'Drone');
 
 // « Corée du Sud » -> « coree-du-sud »
 export const versSlug = (texte: string) =>
@@ -16,11 +17,11 @@ export interface Album {
   couverture: CollectionEntry<'photos'>;
 }
 
-// Un album par lieu, dans l'ordre de photos.yaml.
+// Univers Photo : un album par lieu, dans l'ordre de photos.yaml (photos « Drone » exclues).
 // Couverture : la photo marquée « couverture: true », sinon la première « une: true », sinon la première.
 export const tousLesAlbums = async (): Promise<Album[]> => {
   const parLieu = new Map<string, CollectionEntry<'photos'>[]>();
-  for (const photo of await toutesLesPhotos()) {
+  for (const photo of (await toutesLesPhotos()).filter((p) => p.data.categorie === 'Photo')) {
     parLieu.set(photo.data.lieu, [...(parLieu.get(photo.data.lieu) ?? []), photo]);
   }
   return [...parLieu].map(([lieu, photos]) => ({

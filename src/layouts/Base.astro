@@ -6,13 +6,16 @@ import '@fontsource/inter/400.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Logo from '../components/Logo.astro';
-import { site } from '../data/site';
+import { site, type Univers } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  // Univers de la page : change l'emblème, le sous-titre et, pour FPV, passe en thème sombre.
+  univers?: Univers;
 }
-const { title, description = `${site.nom} · ${site.accroche}` } = Astro.props;
+const { title, description = `${site.nom} · ${site.accroche}`, univers } = Astro.props;
+const centre = univers === 'fpv' ? 'drone' : univers === 'photo' ? 'objectif' : 'vide';
 ---
 
 <!doctype html>
@@ -25,14 +28,14 @@ const { title, description = `${site.nom} · ${site.accroche}` } = Astro.props;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title ? `${title} · ${site.nom}` : `${site.nom} · ${site.signature}`}</title>
   </head>
-  <body>
-    <Nav />
+  <body class={univers}>
+    <Nav univers={univers} />
     <slot name="avant" />
     <main>
       <slot />
     </main>
     <footer class="pied">
-      <Logo taille={36} trait={3} centre="drone" />
+      <Logo taille={36} trait={3} centre={centre} />
       <p class="pied-marque">{site.nom}</p>
       <p class="pied-signature">{site.signature}</p>
       <p class="pied-mentions">© {new Date().getFullYear()} {site.nom} · Tous droits réservés</p>

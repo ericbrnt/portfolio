@@ -7,139 +7,92 @@ import Galerie from '../components/Galerie.astro';
 import Video from '../components/Video.astro';
 import Logo from '../components/Logo.astro';
 import Icone from '../components/Icone.astro';
-import { site } from '../data/site';
+import Porte from '../components/Porte.astro';
+import { site, univers } from '../data/site';
 import { toutesLesPhotos, toutesLesVideos } from '../data/contenus';
 
 const photos = await toutesLesPhotos();
 const selection = photos.filter((p) => p.data.une);
 const videos = (await toutesLesVideos()).slice(0, 2);
 
-const fond = photos.find((p) => p.id === site.photoFond) ?? selection[0];
-const imageFond = await getImage({ src: fond.data.fichier, width: 2000, format: 'webp' });
-const videoFond = existsSync('public/video/fond.mp4') ? '/video/fond.mp4' : null;
-const posterFond = existsSync('public/video/fond.jpg') ? '/video/fond.jpg' : imageFond.src;
-
-const savoirFaire = [
-  { icone: 'objectif', titre: 'Photographie', texte: 'Voyage, rue, architecture : des images composées, à hauteur d’homme.' },
-  { icone: 'drone', titre: 'Vols FPV', texte: 'Des plans immersifs au ras des paysages, du canal au littoral.' },
-  { icone: 'boussole', titre: 'Sur le terrain', texte: 'Repérage, prise de vue et post-production, en France comme à l’étranger.' },
-] as const;
+const porte = photos.find((p) => p.id === site.photoPorte) ?? selection[0];
+const imagePorte = (await getImage({ src: porte.data.fichier, width: 1600, format: 'webp' })).src;
+const videoFpv = existsSync('public/video/fond.mp4') ? '/video/fond.mp4' : null;
+const posterFpv = existsSync('public/video/fond.jpg') ? '/video/fond.jpg' : imagePorte;
 ---
 
 <Base>
-  <section class="hero" slot="avant">
-    {videoFond ? (
-      <video src={videoFond} poster={posterFond} autoplay muted loop playsinline aria-hidden="true"></video>
-    ) : (
-      <img src={imageFond.src} alt="" />
-    )}
-    <div class="hero-texte">
-      <Logo taille={92} trait={1.6} centre="drone" class="hero-logo" />
-      <h1>{site.nom}</h1>
-      <p>{site.signature}</p>
-    </div>
-    <div class="hero-bas">
-      <span>Perspectives d’en haut / 01</span>
-      <a href="#manifeste">Découvrir ↓</a>
-    </div>
-  </section>
+  <div class="portes" slot="avant">
+    <Porte vers="photo" image={imagePorte} />
+    <Porte vers="fpv" image={posterFpv} video={videoFpv} />
+  </div>
 
-  <section id="manifeste" class="manifeste">
+  <section class="manifeste">
     <p class="surtitre"><b>00</b> — Manifeste</p>
     <p class="citation">{site.manifeste}</p>
-    <ul class="savoir-faire">
-      {savoirFaire.map((s) => (
-        <li>
-          <Icone nom={s.icone} taille={34} />
-          <h3>{s.titre}</h3>
-          <p>{s.texte}</p>
-        </li>
-      ))}
-    </ul>
   </section>
 
-  <p class="surtitre"><b>01</b> — Sélection</p>
-  <h2>Images choisies</h2>
-  <Galerie photos={selection} mode="grille" />
+  <section class="volet">
+    <header>
+      <p class="surtitre"><b>01</b> — {univers.photo.nom}</p>
+      <h2><Icone nom="objectif" taille={26} /> Images choisies</h2>
+      <p class="texte-volet">{univers.photo.texte}</p>
+    </header>
+    <Galerie photos={selection} mode="grille" />
+    <a class="bouton" href={univers.photo.href}>Tous les dossiers photo <Icone nom="fleche" taille={16} /></a>
+  </section>
 
   {videos.length > 0 && (
-    <>
-      <p class="surtitre"><b>02</b> — En vol</p>
-      <h2>Vidéos</h2>
+    <section class="volet volet-fpv">
+      <header>
+        <p class="surtitre"><b>02</b> — {univers.fpv.nom}</p>
+        <h2><Icone nom="drone" taille={26} /> En vol</h2>
+        <p class="texte-volet">{univers.fpv.texte}</p>
+      </header>
       <div class="videos">
         {videos.map((v) => <Video {...v.data} />)}
       </div>
-    </>
+      <a class="bouton" href={univers.fpv.href}>Toutes les vidéos FPV <Icone nom="fleche" taille={16} /></a>
+    </section>
   )}
 
   <section class="appel">
-    <Logo taille={48} trait={2.4} centre="objectif" />
+    <Logo taille={48} trait={2.4} />
     <p>Un projet, un lieu, une idée de vol ?</p>
-    <div class="appel-boutons">
-      <a class="bouton" href="/portfolio">Parcourir l’archive <Icone nom="fleche" taille={16} /></a>
-      <a class="bouton bouton-plein" href="/contact">Demander un devis <Icone nom="fleche" taille={16} /></a>
-    </div>
+    <a class="bouton bouton-plein" href="/contact">Demander un devis <Icone nom="fleche" taille={16} /></a>
   </section>
 </Base>
 
 <style>
-  .hero {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: min(88svh, 56rem);
-    overflow: hidden;
-    color: #fff;
-    text-align: center;
-  }
-  .hero img, .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgb(38 52 56 / 0.25), rgb(38 52 56 / 0.45) 70%, rgb(38 52 56 / 0.6));
-  }
-  .hero-texte { position: relative; z-index: 1; display: grid; justify-items: center; padding: 1.25rem; }
-  .hero h1 { margin: 1.4rem 0 0.4rem; font-size: clamp(2.6rem, 9vw, 4.6rem); letter-spacing: 0.45em; margin-right: -0.45em; }
-  .hero p { margin: 0; font-size: 0.8rem; letter-spacing: 0.5em; margin-right: -0.5em; text-transform: uppercase; }
-  .hero-bas {
-    position: absolute;
-    inset: auto clamp(1.25rem, 4vw, 3rem) 1.5rem;
-    z-index: 1;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.68rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-  .hero-bas a { text-decoration: none; }
-  @media (max-width: 40rem) { .hero-bas { justify-content: center; } .hero-bas span { display: none; } }
+  .portes { display: grid; grid-template-columns: 1fr 1fr; height: min(88svh, 56rem); }
+  @media (max-width: 48rem) { .portes { grid-template-columns: 1fr; height: auto; } .portes > :global(*) { min-height: 62svh; } }
 
-  .manifeste { padding: 2rem 0 1rem; }
-  .manifeste .surtitre { margin-top: 0; }
-  .citation {
-    max-width: 46rem;
-    margin: 0 0 3.5rem;
-    font-family: var(--titre);
-    font-size: clamp(1.3rem, 3vw, 1.9rem);
-    font-weight: 300;
-    line-height: 1.5;
-  }
-  .savoir-faire { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2.5rem; margin: 0 0 3rem; padding: 0; list-style: none; }
-  .savoir-faire li { border-top: 1px solid var(--trait); padding-top: 1.5rem; }
-  .savoir-faire :global(svg) { color: var(--sauge); }
-  .savoir-faire h3 { margin: 1rem 0 0.5rem; font-size: 0.85rem; }
-  .savoir-faire p { margin: 0; color: var(--discret); font-size: 0.95rem; }
+  .manifeste { padding: 1rem 0 0; }
+  .citation { max-width: 46rem; margin: 0; font-family: var(--titre); font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 300; line-height: 1.5; }
 
-  .surtitre { margin-top: 5rem; }
-  h2 { margin-top: 0; }
+  .volet { margin-top: 5rem; }
+  .volet header { margin-bottom: 1.8rem; }
+  .volet h2 { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 0.6rem; }
+  .volet h2 :global(svg) { color: var(--sauge); }
+  .texte-volet { margin: 0; color: var(--discret); }
+  .volet > .bouton { margin-top: 2rem; }
+
+  /* Le volet FPV reprend le thème sombre de son univers. */
+  .volet-fpv {
+    --texte: #eef0e8;
+    --discret: #a9b0ab;
+    --sauge: #9db497;
+    margin-inline: calc(50% - 50vw);
+    padding: 4rem max(1.25rem, calc(50vw - 35.75rem)) 4.5rem;
+    background: #1f2a2e;
+    color: var(--texte);
+  }
+  .volet-fpv .bouton:hover { background: var(--texte); border-color: var(--texte); color: #1f2a2e; }
   .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
 
+  .surtitre { margin-top: 0; }
   .appel { display: grid; justify-items: center; gap: 1rem; margin-top: 6rem; padding: 4rem 1.25rem; text-align: center; background: var(--papier); box-shadow: var(--ombre); }
   .appel p { margin: 0.5rem 0 1rem; font-family: var(--titre); font-size: 1.3rem; }
-  .appel-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
   .bouton-plein { background: var(--texte); border-color: var(--texte); color: var(--papier); }
   .bouton-plein:hover { background: var(--sauge); border-color: var(--sauge); }
-
-  @media (prefers-reduced-motion: reduce) { .hero video { display: none; } }
 </style>

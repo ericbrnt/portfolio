@@ -1,6 +1,9 @@
 ---
 import { site } from '../data/site';
 import Logo from './Logo.astro';
+import { univers as lesUnivers, type Univers } from '../data/site';
+
+const { univers } = Astro.props as { univers?: Univers };
 
 // Le menu se construit à partir des fichiers de src/pages/ :
 //   page .md    -> lignes "title:" et "ordre:" en tête de fichier
@@ -34,8 +37,9 @@ const actuel = Astro.url.pathname.replace(/(.)\/$/, '$1');
 
 <header class="entete">
   <a class="marque" href="/" aria-label={`${site.nom}, accueil`}>
-    <Logo taille={30} trait={3.2} />
+    <Logo taille={30} trait={3.2} centre={univers === 'fpv' ? 'drone' : univers === 'photo' ? 'objectif' : 'vide'} />
     <span>{site.nom}</span>
+    {univers && <span class="marque-univers">{lesUnivers[univers].nom}</span>}
   </a>
   <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu">

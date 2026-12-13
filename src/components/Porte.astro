@@ -1,0 +1,66 @@
+---
+// Une des deux portes de l'accueil (Photo ou FPV), image ou vidéo en fond.
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { site, univers, type Univers } from '../data/site';
+
+interface Props {
+  vers: Univers;
+  image: string;
+  video?: string | null;
+}
+const { vers, image, video } = Astro.props;
+const u = univers[vers];
+---
+
+<a class:list={['porte', vers]} href={u.href}>
+  {video ? <video src={video} poster={image} autoplay muted loop playsinline aria-hidden="true"></video> : <img src={image} alt="" />}
+  <span class="contenu">
+    <Logo taille={78} trait={1.7} centre={vers === 'fpv' ? 'drone' : 'objectif'} />
+    <span class="nom">{site.nom}</span>
+    <span class="univers">{u.nom}</span>
+    <span class="devise">{u.devise}</span>
+    <span class="entrer">Entrer <Icone nom="fleche" taille={16} /></span>
+  </span>
+</a>
+
+<style>
+  .porte {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+  }
+  .porte img, .porte video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 1.2s ease;
+  }
+  .porte::after { content: ''; position: absolute; inset: 0; background: rgb(31 42 46 / 0.42); transition: background 0.6s; }
+  .porte:hover::after { background: rgb(31 42 46 / 0.25); }
+  .porte:hover img, .porte:hover video { scale: 1.04; }
+  .contenu { position: relative; z-index: 1; display: grid; justify-items: center; padding: 2rem 1.25rem; }
+  .nom { margin-top: 1.3rem; font-family: var(--titre); font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 300; letter-spacing: 0.45em; margin-right: -0.45em; }
+  .univers { font-size: 0.8rem; letter-spacing: 0.6em; margin-right: -0.6em; text-transform: uppercase; }
+  .devise { margin-top: 1.6rem; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85; }
+  .entrer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 2rem;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.8);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+  }
+  .porte:hover .entrer { background: #fff; color: #263438; }
+  @media (prefers-reduced-motion: reduce) { .porte video { display: none; } }
+</style>

@@ -1,0 +1,56 @@
+---
+// menu: 3 FPV
+import Base from '../layouts/Base.astro';
+import Galerie from '../components/Galerie.astro';
+import Video from '../components/Video.astro';
+import Logo from '../components/Logo.astro';
+import { photosDrone, toutesLesVideos } from '../data/contenus';
+import { univers } from '../data/site';
+
+const [premiere, ...autres] = await toutesLesVideos();
+const photos = await photosDrone();
+---
+
+<Base title="FPV" univers="fpv">
+  <header class="intro">
+    <Logo taille={56} trait={2} centre="drone" />
+    <div>
+      <p class="surtitre">{univers.fpv.devise}</p>
+      <h1>FPV</h1>
+      <p>{univers.fpv.texte}</p>
+    </div>
+  </header>
+
+  {premiere && (
+    <section class="vedette">
+      <p class="surtitre"><b>01</b> — À la une</p>
+      <Video {...premiere.data} />
+    </section>
+  )}
+
+  {autres.length > 0 && (
+    <section>
+      <p class="surtitre"><b>02</b> — Vols</p>
+      <div class="videos">
+        {autres.map((v) => <Video {...v.data} />)}
+      </div>
+    </section>
+  )}
+
+  {photos.length > 0 && (
+    <section>
+      <p class="surtitre"><b>03</b> — Vu du ciel</p>
+      <Galerie photos={photos} />
+    </section>
+  )}
+</Base>
+
+<style>
+  .intro { display: flex; align-items: flex-start; gap: 1.6rem; margin-bottom: 3.5rem; }
+  .intro :global(svg) { flex: none; color: var(--sauge); margin-top: 0.2rem; }
+  .intro h1 { margin-bottom: 0.8rem; }
+  .intro p:last-child { color: var(--discret); margin: 0; }
+  section + section { margin-top: 4rem; }
+  .vedette :global(.video) { max-width: 60rem; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem 1.5rem; }
+</style>
