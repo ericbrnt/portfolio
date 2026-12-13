@@ -1,0 +1,5 @@
+# Une ligne par vidéo YouTube (non répertoriée), dans l'ordre d'affichage.
+# youtube : ce qui suit youtu.be/ dans le lien de partage.
+ecosse: { youtube: SqtQV5401hI, titre: "Neptune's Staircase", lieu: "Écosse" }
+fpv: { youtube: TmoqyfwAciM, titre: "Vol FPV", lieu: "France" }
+bretagne: { youtube: jC0wt-ablMI, titre: "Côte bretonne", lieu: "Bretagne" }

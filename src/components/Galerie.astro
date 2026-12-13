@@ -1,0 +1,59 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  photos: CollectionEntry<'photos'>[];
+}
+
+const images = await Promise.all(
+  Astro.props.photos.map(async ({ data }) => {
+    const { width, height } = data.fichier;
+    const petite = await getImage({ src: data.fichier, width: Math.min(width, 1200), format: 'webp' });
+    const grande = await getImage({ src: data.fichier, width: Math.min(width, 2200), format: 'webp' });
+    return { ...data, petite, grande, ratio: height / width };
+  }),
+);
+---
+
+<div class="galerie">
+  {images.map((p) => (
+    <a
+      href={p.grande.src}
+      data-pswp-width={p.grande.attributes.width}
+      data-pswp-height={Math.round(p.grande.attributes.width * p.ratio)}
+      data-pswp-srcset={`${p.petite.src} ${p.petite.attributes.width}w, ${p.grande.src} ${p.grande.attributes.width}w`}
+      data-categorie={p.categorie}
+      data-lieu={p.lieu}
+      target="_blank"
+    >
+      <Image
+        src={p.fichier}
+        alt={`${p.titre}, ${p.lieu}`}
+        widths={[400, 800, 1200]}
+        sizes="(max-width: 40rem) 50vw, 24rem"
+        format="webp"
+      />
+    </a>
+  ))}
+</div>
+
+<style>
+  .galerie { columns: 3; column-gap: 0.75rem; }
+  .galerie a { display: block; margin-bottom: 0.75rem; break-inside: avoid; }
+  .galerie a[hidden] { display: none; }
+  .galerie img { width: 100%; }
+  @media (max-width: 48rem) { .galerie { columns: 2; column-gap: 0.5rem; } .galerie a { margin-bottom: 0.5rem; } }
+</style>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: '.galerie',
+    children: 'a:not([hidden])',
+    pswpModule: () => import('photoswipe'),
+  });
+  lightbox.init();
+</script>

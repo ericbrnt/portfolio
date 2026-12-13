@@ -1,0 +1,85 @@
+---
+// menu: 2 Portfolio
+import Base from '../layouts/Base.astro';
+import Galerie from '../components/Galerie.astro';
+import Video from '../components/Video.astro';
+import { toutesLesPhotos, toutesLesVideos } from '../data/contenus';
+
+const photos = await toutesLesPhotos();
+const videos = await toutesLesVideos();
+const tout = [...photos, ...videos].map((e) => e.data);
+const groupes = [
+  ['categorie', [...new Set(tout.map((d) => d.categorie))]],
+  ['lieu', [...new Set(tout.map((d) => d.lieu))]],
+] as const;
+---
+
+<Base title="Portfolio">
+  <h1>Portfolio</h1>
+  {groupes.map(([cle, valeurs]) =>
+    // Un groupe de filtres n'apparaît que s'il y a au moins deux choix.
+    valeurs.length > 1 && (
+      <div class="filtres" data-cle={cle}>
+        <button type="button" data-valeur="" aria-pressed="true">Tout</button>
+        {valeurs.map((v) => <button type="button" data-valeur={v} aria-pressed="false">{v}</button>)}
+      </div>
+    )
+  )}
+
+  <section data-bloc>
+    <h2>Photos</h2>
+    <Galerie photos={photos} />
+  </section>
+
+  {videos.length > 0 && (
+    <section data-bloc>
+      <h2>Vidéos</h2>
+      <div class="videos">
+        {videos.map((v) => <Video {...v.data} />)}
+      </div>
+    </section>
+  )}
+
+  <p class="vide" hidden>Aucun contenu pour ce choix.</p>
+</Base>
+
+<style>
+  .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .filtres button {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--discret);
+    background: none;
+    border: 1px solid var(--trait);
+    border-radius: 2rem;
+    padding: 0.35rem 1rem;
+    cursor: pointer;
+  }
+  .filtres button[aria-pressed='true'] { color: var(--fond); background: var(--texte); border-color: var(--texte); }
+  h2 { margin-top: 2.5rem; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.15em; }
+  [data-bloc][hidden] { display: none; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+  .vide { color: var(--discret); }
+</style>
+
+<script>
+  const choix: Record<string, string> = {};
+  document.querySelectorAll<HTMLElement>('.filtres').forEach((groupe) => {
+    groupe.addEventListener('click', (e) => {
+      const bouton = (e.target as HTMLElement).closest('button');
+      if (!bouton) return;
+      choix[groupe.dataset.cle!] = bouton.dataset.valeur!;
+      groupe.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === bouton)));
+      document.querySelectorAll<HTMLElement>('.galerie a, .video').forEach((el) => {
+        el.hidden = Object.entries(choix).some(([cle, v]) => v !== '' && el.dataset[cle] !== v);
+      });
+      let visibles = 0;
+      document.querySelectorAll<HTMLElement>('[data-bloc]').forEach((bloc) => {
+        const n = bloc.querySelectorAll('.galerie a:not([hidden]), .video:not([hidden])').length;
+        bloc.hidden = n === 0;
+        visibles += n;
+      });
+      document.querySelector<HTMLElement>('.vide')!.hidden = visibles > 0;
+    });
+  });
+</script>

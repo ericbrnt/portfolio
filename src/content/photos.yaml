@@ -1,0 +1,33 @@
+# Une ligne par photo, dans l ordre d affichage.
+# categorie : Photo (par défaut) ou Drone. une: true -> page d accueil.
+
+hk-jonque: { fichier: ./photos/hong-kong/dsc06911.jpg, titre: "Jonque dans la baie", lieu: "Hong Kong", une: true }
+hk-baie-nuit: { fichier: ./photos/hong-kong/dsc06952-2.jpg, titre: "La baie de nuit", lieu: "Hong Kong" }
+hk-taxi: { fichier: ./photos/hong-kong/dsc07062.jpg, titre: "Taxi rouge", lieu: "Hong Kong" }
+hk-facades: { fichier: ./photos/hong-kong/dsc07407.jpg, titre: "Façades", lieu: "Hong Kong" }
+hk-wok: { fichier: ./photos/hong-kong/dsc07621.jpg, titre: "Au feu du wok", lieu: "Hong Kong", une: true }
+hk-neons: { fichier: ./photos/hong-kong/dsc07725.jpg, titre: "Néons", lieu: "Hong Kong" }
+hk-statues: { fichier: ./photos/hong-kong/dsc07765.jpg, titre: "Offrandes dans la brume", lieu: "Hong Kong" }
+hk-temple: { fichier: ./photos/hong-kong/dsc07806.jpg, titre: "Charpente peinte", lieu: "Hong Kong" }
+kr-ombrelles: { fichier: ./photos/coree-du-sud/dsc06903.jpg, titre: "Ruelle aux ombrelles", lieu: "Corée du Sud" }
+kr-pavillon: { fichier: ./photos/coree-du-sud/dsc06929.jpg, titre: "Pavillon", lieu: "Corée du Sud" }
+kr-sanctuaire: { fichier: ./photos/coree-du-sud/dsc06952-panorama.jpg, titre: "Sanctuaire royal", lieu: "Corée du Sud" }
+kr-porte: { fichier: ./photos/coree-du-sud/dsc06989.jpg, titre: "Encadrement", lieu: "Corée du Sud" }
+kr-riviere: { fichier: ./photos/coree-du-sud/dsc07063.jpg, titre: "La ville au crépuscule", lieu: "Corée du Sud" }
+kr-marche: { fichier: ./photos/coree-du-sud/dsc07100.jpg, titre: "Marché de nuit", lieu: "Corée du Sud", une: true }
+os-taxi: { fichier: ./photos/osaka/dsc09526.jpg, titre: "Taxi sous la pluie", lieu: "Osaka" }
+os-lanternes: { fichier: ./photos/osaka/dsc09535.jpg, titre: "Lanternes", lieu: "Osaka" }
+os-enseignes: { fichier: ./photos/osaka/dsc09557.jpg, titre: "Enseignes", lieu: "Osaka" }
+os-izakaya: { fichier: ./photos/osaka/dsc09619.jpg, titre: "Coin de rue", lieu: "Osaka", une: true }
+jp-pagode: { fichier: ./photos/tokyo/dsc01810.jpg, titre: "Pagode et mont Fuji", lieu: "Japon", une: true }
+jp-fuji: { fichier: ./photos/tokyo/dsc01874.jpg, titre: "Rue face au Fuji", lieu: "Japon" }
+jp-carrefour: { fichier: ./photos/tokyo/dsc02062.jpg, titre: "Carrefour", lieu: "Japon" }
+jp-train: { fichier: ./photos/tokyo/dsc02094.jpg, titre: "Filé de train", lieu: "Japon" }
+vo-dublin: { fichier: ./photos/voilier/dsc01564.jpg, titre: "Temple Bar, Dublin", lieu: "En voilier" }
+vo-chateau: { fichier: ./photos/voilier/dsc01942.jpg, titre: "Château de nuit", lieu: "En voilier" }
+vo-voile: { fichier: ./photos/voilier/dsc02514.jpg, titre: "Cap au couchant", lieu: "En voilier" }
+vo-mer: { fichier: ./photos/voilier/dsc02546.jpg, titre: "Mer d'or", lieu: "En voilier" }
+vo-soleil: { fichier: ./photos/voilier/dsc02923.jpg, titre: "Coucher de soleil", lieu: "En voilier" }
+vo-maison: { fichier: ./photos/voilier/dsc02996.jpg, titre: "Au bord du canal", lieu: "En voilier" }
+vo-ecluse: { fichier: ./photos/voilier/dsc03205.jpg, titre: "Écluse", lieu: "En voilier" }
+vo-arc-en-ciel: { fichier: ./photos/voilier/dsc03264.jpg, titre: "Arc-en-ciel sur le loch Ness", lieu: "En voilier", une: true }

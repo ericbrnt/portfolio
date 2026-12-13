@@ -1,0 +1,77 @@
+---
+// Lecteur léger : seule la miniature (copiée sur le site à la compilation) est
+// chargée. YouTube n'est contacté qu'au clic, via youtube-nocookie.com.
+import { getImage } from 'astro:assets';
+
+interface Props {
+  youtube: string;
+  titre: string;
+  lieu?: string;
+  categorie?: string;
+}
+const { youtube, titre, lieu, categorie } = Astro.props;
+const miniature = await getImage({
+  src: `https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg`,
+  width: 960,
+  height: 540,
+  format: 'webp',
+});
+---
+
+<figure class="video" data-lieu={lieu} data-categorie={categorie}>
+  <button type="button" class="lecteur" data-youtube={youtube} aria-label={`Lire la vidéo : ${titre}`}>
+    <img src={miniature.src} alt="" width="960" height="540" loading="lazy" decoding="async" />
+    <span class="lecture" aria-hidden="true"></span>
+  </button>
+  <figcaption>{titre}{lieu && <span> · {lieu}</span>}</figcaption>
+</figure>
+
+<style>
+  .video { margin: 0; }
+  .video[hidden] { display: none; }
+  .lecteur, .video :global(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    padding: 0;
+    background: var(--texte);
+  }
+  .lecteur { position: relative; cursor: pointer; }
+  .lecteur img { width: 100%; height: 100%; object-fit: cover; }
+  .lecture {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 4rem;
+    height: 4rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.55);
+    transition: background 0.2s;
+  }
+  .lecture::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 54%;
+    translate: -50% -50%;
+    border-style: solid;
+    border-width: 0.7rem 0 0.7rem 1.15rem;
+    border-color: transparent transparent transparent #fff;
+  }
+  .lecteur:hover .lecture, .lecteur:focus-visible .lecture { background: rgb(0 0 0 / 0.8); }
+  figcaption { margin-top: 0.5rem; font-size: 0.9rem; }
+  figcaption span { color: var(--discret); }
+</style>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const bouton = (e.target as HTMLElement).closest<HTMLButtonElement>('.lecteur');
+    if (!bouton) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${bouton.dataset.youtube}?autoplay=1&rel=0`;
+    iframe.title = bouton.getAttribute('aria-label') ?? 'Vidéo';
+    iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    iframe.allowFullscreen = true;
+    bouton.replaceWith(iframe);
+  });
+</script>
