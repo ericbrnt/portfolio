@@ -4,7 +4,10 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   photos: CollectionEntry<'photos'>[];
+  // « colonnes » : photos entières en colonnes. « grille » : vignettes régulières recadrées en 4:3.
+  mode?: 'colonnes' | 'grille';
 }
+const { mode = 'colonnes' } = Astro.props;
 
 const images = await Promise.all(
   Astro.props.photos.map(async ({ data }) => {
@@ -16,7 +19,7 @@ const images = await Promise.all(
 );
 ---
 
-<div class="galerie">
+<div class:list={['galerie', mode]}>
   {images.map((p) => (
     <a
       href={p.grande.src}
@@ -37,10 +40,17 @@ const images = await Promise.all(
 </div>
 
 <style>
-  .galerie { columns: 3; column-gap: 0.75rem; }
+  .galerie.colonnes { columns: 3; column-gap: 0.75rem; }
+  .galerie.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .galerie.grille a { margin: 0; }
+  .galerie.grille img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
   .galerie a { display: block; margin-bottom: 0.75rem; break-inside: avoid; }
   .galerie img { width: 100%; }
-  @media (max-width: 48rem) { .galerie { columns: 2; column-gap: 0.5rem; } .galerie a { margin-bottom: 0.5rem; } }
+  @media (max-width: 48rem) {
+    .galerie.colonnes { columns: 2; column-gap: 0.5rem; }
+    .galerie.colonnes a { margin-bottom: 0.5rem; }
+    .galerie.grille { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  }
 </style>
 
 <script>

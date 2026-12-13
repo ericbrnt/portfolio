@@ -1,0 +1,45 @@
+---
+// Emblème RICO. centre : « drone » (FPV), « objectif » (photo) ou « vide ».
+import { cheminsDiaphragme, RAYON_CERCLE } from '../data/logo';
+
+interface Props {
+  taille?: number | string;
+  trait?: number;
+  centre?: 'drone' | 'objectif' | 'vide';
+  class?: string;
+}
+const { taille = 40, trait = 2.2, centre = 'vide', class: classe } = Astro.props;
+const lames = cheminsDiaphragme();
+---
+
+<svg
+  class={classe}
+  width={taille}
+  height={taille}
+  viewBox="-50 -50 100 100"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={trait}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <circle r={RAYON_CERCLE} />
+  {lames.map((d) => <path d={d} />)}
+  {centre === 'objectif' && (
+    <>
+      <circle r="5.5" stroke-width={trait * 0.8} />
+      <circle r="1.6" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {centre === 'drone' && (
+    <g stroke-width={trait * 0.7} transform="scale(0.85)">
+      <path d="M-6.5 -6.5L-2 -2M6.5 -6.5L2 -2M-6.5 6.5L-2 2M6.5 6.5L2 2" />
+      <rect x="-2.2" y="-3" width="4.4" height="6" rx="1.6" />
+      <circle cx="-7.6" cy="-7.6" r="2.4" />
+      <circle cx="7.6" cy="-7.6" r="2.4" />
+      <circle cx="-7.6" cy="7.6" r="2.4" />
+      <circle cx="7.6" cy="7.6" r="2.4" />
+    </g>
+  )}
+</svg>

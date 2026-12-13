@@ -5,6 +5,7 @@ const { frontmatter } = Astro.props;
 
 <Base title={frontmatter.title}>
   <article class="texte">
+    {frontmatter.surtitre && <p class="surtitre">{frontmatter.surtitre}</p>}
     <h1>{frontmatter.title}</h1>
     <slot />
   </article>

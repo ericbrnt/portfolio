@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import Logo from './Logo.astro';
 
 // Le menu se construit à partir des fichiers de src/pages/ :
 //   page .md    -> lignes "title:" et "ordre:" en tête de fichier
@@ -32,7 +33,10 @@ const actuel = Astro.url.pathname.replace(/(.)\/$/, '$1');
 ---
 
 <header class="entete">
-  <a class="marque" href="/">{site.nom}</a>
+  <a class="marque" href="/" aria-label={`${site.nom}, accueil`}>
+    <Logo taille={30} trait={3.2} />
+    <span>{site.nom}</span>
+  </a>
   <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu">
     <ul>

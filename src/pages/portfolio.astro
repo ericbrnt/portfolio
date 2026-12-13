@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import CarteAlbum from '../components/CarteAlbum.astro';
 import { tousLesAlbums, toutesLesVideos } from '../data/contenus';
+import { reperes } from '../data/lieux';
 
 const albums = await tousLesAlbums();
 const videos = await toutesLesVideos();
@@ -10,15 +11,21 @@ const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 ---
 
 <Base title="Portfolio">
-  <h1>Portfolio</h1>
-  <div class="albums">
-    {albums.map((a) => (
-      <CarteAlbum href={`/portfolio/${a.slug}`} titre={a.lieu} detail={pluriel(a.photos.length, 'photo')} image={a.couverture.data.fichier} />
+  <header class="intro">
+    <p class="surtitre">Archive</p>
+    <h1>Portfolio</h1>
+    <p>Un dossier par voyage. Ouvrez-en un pour parcourir ses images.</p>
+  </header>
+  <div class="tirages">
+    {albums.map((a, i) => (
+      <CarteAlbum href={`/portfolio/${a.slug}`} numero={i + 1} titre={a.lieu} repere={reperes[a.lieu]} detail={pluriel(a.photos.length, 'photo')} image={a.couverture.data.fichier} />
     ))}
     {videos.length > 0 && (
       <CarteAlbum
         href="/portfolio/videos"
+        numero={albums.length + 1}
         titre="Vidéos drone"
+        repere={reperes['Vidéos drone']}
         detail={pluriel(videos.length, 'vidéo')}
         image={`https://i.ytimg.com/vi/${videos[0].data.youtube}/maxresdefault.jpg`}
       />
@@ -27,5 +34,7 @@ const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 </Base>
 
 <style>
-  .albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2rem 1.5rem; }
+  .intro { margin-bottom: 3rem; }
+  .intro p:last-child { color: var(--discret); margin: 0; }
+  .tirages { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2.5rem 2rem; }
 </style>

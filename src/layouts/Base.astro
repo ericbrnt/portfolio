@@ -1,16 +1,18 @@
 ---
 import '@fontsource/montserrat/300.css';
 import '@fontsource/montserrat/400.css';
-import '@fontsource/montserrat/500.css';
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = site.accroche } = Astro.props;
+const { title, description = `${site.nom} · ${site.accroche}` } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,7 +21,9 @@ const { title, description = site.accroche } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title ? `${title} · ${site.nom}` : site.nom}</title>
+    <meta name="theme-color" content="#f4f5ef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title ? `${title} · ${site.nom}` : `${site.nom} · ${site.signature}`}</title>
   </head>
   <body>
     <Nav />
@@ -27,6 +31,11 @@ const { title, description = site.accroche } = Astro.props;
     <main>
       <slot />
     </main>
-    <footer>© {new Date().getFullYear()} {site.nom}</footer>
+    <footer class="pied">
+      <Logo taille={36} trait={3} centre="drone" />
+      <p class="pied-marque">{site.nom}</p>
+      <p class="pied-signature">{site.signature}</p>
+      <p class="pied-mentions">© {new Date().getFullYear()} {site.nom} · Tous droits réservés</p>
+    </footer>
   </body>
 </html>

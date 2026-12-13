@@ -1,84 +1,161 @@
+/* Charte RICO : calme, éditoriale, minimaliste. */
 :root {
-  --fond: #f5f3ef; /* à ajuster sur le logo */
-  --texte: #2e3033;
-  --discret: #6d6f73;
-  --trait: #dedad3;
+  --fond: #f4f5ef;     /* blanc cassé chaud */
+  --papier: #fbfbf8;   /* tirage photo */
+  --texte: #263438;    /* anthracite profond */
+  --discret: #5b6567;  /* texte secondaire (contraste suffisant) */
+  --pierre: #a7a9a6;   /* gris pierre : filets, détails */
+  --sauge: #70886a;    /* vert sauge : accent */
+  --trait: #dcddd5;
+  --titre: 'Montserrat', system-ui, sans-serif;
+  --corps: 'Inter', system-ui, sans-serif;
+  --ombre: 0 1px 2px rgb(38 52 56 / 0.06), 0 12px 28px -16px rgb(38 52 56 / 0.35);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--fond);
   color: var(--texte);
-  font-family: 'Montserrat', system-ui, sans-serif;
+  font-family: var(--corps);
   font-weight: 300;
+  font-size: 1rem;
   line-height: 1.7;
+  /* Grain de papier très léger */
+  background-color: var(--fond);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .2 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 img, video { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-h1, h2, h3 { font-weight: 300; letter-spacing: 0.04em; line-height: 1.25; }
+::selection { background: var(--sauge); color: var(--papier); }
+:focus-visible { outline: 1px solid var(--sauge); outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--titre);
+  font-weight: 300;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 1.5rem; }
+h2 { font-size: 1.15rem; margin: 4rem 0 1.5rem; }
+
+/* Petit libellé au-dessus d'un titre : « 01 — Sélection » */
+.surtitre {
+  margin: 0 0 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--discret);
+}
+.surtitre b { font-weight: 400; color: var(--sauge); }
+.surtitre a { text-decoration: none; }
+.surtitre a:hover { color: var(--texte); }
 
 main {
   flex: 1;
-  width: min(72rem, 100%);
+  width: min(74rem, 100%);
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 3rem 1.25rem 4rem;
 }
 
 .texte { max-width: 40rem; margin: 0 auto; }
 
+/* En-tête */
 .entete {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.25rem;
+  padding: 1rem clamp(1.25rem, 4vw, 3rem);
   border-bottom: 1px solid var(--trait);
 }
-
 .marque {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+  font-family: var(--titre);
   font-weight: 400;
+  letter-spacing: 0.4em;
 }
-
-.entete nav ul { display: flex; gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
-.entete nav a { text-decoration: none; color: var(--discret); padding: 0.25rem 0; }
-.entete nav a:hover,
-.entete nav a[aria-current='page'] { color: var(--texte); border-bottom: 1px solid currentColor; }
-
+.entete nav ul { display: flex; gap: 2.2rem; margin: 0; padding: 0; list-style: none; }
+.entete nav a {
+  display: inline-block;
+  padding: 0.3rem 0;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--discret);
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.entete nav a:hover { color: var(--texte); }
+.entete nav a[aria-current='page'] { color: var(--texte); border-color: var(--sauge); }
 .bouton-menu {
   display: none;
   font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: inherit;
   background: none;
   border: 1px solid var(--trait);
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1rem;
 }
 
-footer { padding: 2rem 1.25rem; text-align: center; font-size: 0.85rem; color: var(--discret); }
+/* Boutons */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid currentColor;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.bouton:hover { background: var(--texte); border-color: var(--texte); color: var(--papier); }
+.bouton svg { transition: translate 0.25s; }
+.bouton:hover svg { translate: 4px 0; }
 
-@media (max-width: 48rem) {
+/* Pied de page */
+.pied {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 3.5rem 1.25rem 2.5rem;
+  border-top: 1px solid var(--trait);
+  text-align: center;
+}
+.pied p { margin: 0; }
+.pied-marque { margin-top: 0.8rem !important; font-family: var(--titre); letter-spacing: 0.45em; margin-right: -0.45em !important; }
+.pied-signature, .pied-mentions { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--discret); }
+.pied-mentions { margin-top: 1.5rem !important; letter-spacing: 0.12em; text-transform: none; }
+
+@media (max-width: 52rem) {
   .bouton-menu { display: block; }
   .entete nav { display: none; width: 100%; }
   .bouton-menu[aria-expanded='true'] + nav { display: block; }
-  .entete nav ul { flex-direction: column; gap: 0.25rem; }
-  .entete nav a { display: inline-block; padding: 0.5rem 0; }
+  .entete nav ul { flex-direction: column; gap: 0; padding: 0.5rem 0; }
+  .entete nav a { padding: 0.7rem 0; }
 }
 
-.bouton {
-  display: inline-block;
-  padding: 0.7rem 1.6rem;
-  border: 1px solid var(--texte);
-  text-decoration: none;
-  letter-spacing: 0.08em;
-  transition: background 0.2s, color 0.2s;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
-.bouton:hover { background: var(--texte); color: var(--fond); }

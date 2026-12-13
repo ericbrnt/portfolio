@@ -5,6 +5,8 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Galerie from '../components/Galerie.astro';
 import Video from '../components/Video.astro';
+import Logo from '../components/Logo.astro';
+import Icone from '../components/Icone.astro';
 import { site } from '../data/site';
 import { toutesLesPhotos, toutesLesVideos } from '../data/contenus';
 
@@ -16,6 +18,12 @@ const fond = photos.find((p) => p.id === site.photoFond) ?? selection[0];
 const imageFond = await getImage({ src: fond.data.fichier, width: 2000, format: 'webp' });
 const videoFond = existsSync('public/video/fond.mp4') ? '/video/fond.mp4' : null;
 const posterFond = existsSync('public/video/fond.jpg') ? '/video/fond.jpg' : imageFond.src;
+
+const savoirFaire = [
+  { icone: 'objectif', titre: 'Photographie', texte: 'Voyage, rue, architecture : des images composées, à hauteur d’homme.' },
+  { icone: 'drone', titre: 'Vols FPV', texte: 'Des plans immersifs au ras des paysages, du canal au littoral.' },
+  { icone: 'boussole', titre: 'Sur le terrain', texte: 'Repérage, prise de vue et post-production, en France comme à l’étranger.' },
+] as const;
 ---
 
 <Base>
@@ -26,17 +34,37 @@ const posterFond = existsSync('public/video/fond.jpg') ? '/video/fond.jpg' : ima
       <img src={imageFond.src} alt="" />
     )}
     <div class="hero-texte">
+      <Logo taille={92} trait={1.6} centre="drone" class="hero-logo" />
       <h1>{site.nom}</h1>
-      <p>{site.accroche}</p>
-      <a class="bouton" href="/portfolio">Voir le portfolio</a>
+      <p>{site.signature}</p>
+    </div>
+    <div class="hero-bas">
+      <span>Perspectives d’en haut / 01</span>
+      <a href="#manifeste">Découvrir ↓</a>
     </div>
   </section>
 
-  <h2>Sélection</h2>
-  <Galerie photos={selection} />
+  <section id="manifeste" class="manifeste">
+    <p class="surtitre"><b>00</b> — Manifeste</p>
+    <p class="citation">{site.manifeste}</p>
+    <ul class="savoir-faire">
+      {savoirFaire.map((s) => (
+        <li>
+          <Icone nom={s.icone} taille={34} />
+          <h3>{s.titre}</h3>
+          <p>{s.texte}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <p class="surtitre"><b>01</b> — Sélection</p>
+  <h2>Images choisies</h2>
+  <Galerie photos={selection} mode="grille" />
 
   {videos.length > 0 && (
     <>
+      <p class="surtitre"><b>02</b> — En vol</p>
       <h2>Vidéos</h2>
       <div class="videos">
         {videos.map((v) => <Video {...v.data} />)}
@@ -44,10 +72,14 @@ const posterFond = existsSync('public/video/fond.jpg') ? '/video/fond.jpg' : ima
     </>
   )}
 
-  <p class="suite">
-    <a class="bouton" href="/portfolio">Tout le portfolio</a>
-    <a class="bouton" href="/contact">Demander un devis</a>
-  </p>
+  <section class="appel">
+    <Logo taille={48} trait={2.4} centre="objectif" />
+    <p>Un projet, un lieu, une idée de vol ?</p>
+    <div class="appel-boutons">
+      <a class="bouton" href="/portfolio">Parcourir l’archive <Icone nom="fleche" taille={16} /></a>
+      <a class="bouton bouton-plein" href="/contact">Demander un devis <Icone nom="fleche" taille={16} /></a>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -55,27 +87,59 @@ const posterFond = existsSync('public/video/fond.jpg') ? '/video/fond.jpg' : ima
     position: relative;
     display: grid;
     place-items: center;
-    height: min(85svh, 52rem);
+    height: min(88svh, 56rem);
     overflow: hidden;
     color: #fff;
     text-align: center;
   }
-  .hero img, .hero video {
+  .hero img, .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after {
+    content: '';
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    background: linear-gradient(180deg, rgb(38 52 56 / 0.25), rgb(38 52 56 / 0.45) 70%, rgb(38 52 56 / 0.6));
   }
-  .hero::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.3); }
-  .hero-texte { position: relative; z-index: 1; padding: 1.25rem; }
-  .hero h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); letter-spacing: 0.35em; margin-right: -0.35em; }
-  .hero p { margin: 0.5rem 0 2rem; letter-spacing: 0.08em; }
-  .hero .bouton { color: #fff; border-color: rgb(255 255 255 / 0.8); }
+  .hero-texte { position: relative; z-index: 1; display: grid; justify-items: center; padding: 1.25rem; }
+  .hero h1 { margin: 1.4rem 0 0.4rem; font-size: clamp(2.6rem, 9vw, 4.6rem); letter-spacing: 0.45em; margin-right: -0.45em; }
+  .hero p { margin: 0; font-size: 0.8rem; letter-spacing: 0.5em; margin-right: -0.5em; text-transform: uppercase; }
+  .hero-bas {
+    position: absolute;
+    inset: auto clamp(1.25rem, 4vw, 3rem) 1.5rem;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .hero-bas a { text-decoration: none; }
+  @media (max-width: 40rem) { .hero-bas { justify-content: center; } .hero-bas span { display: none; } }
 
-  h2 { margin-top: 3rem; }
+  .manifeste { padding: 2rem 0 1rem; }
+  .manifeste .surtitre { margin-top: 0; }
+  .citation {
+    max-width: 46rem;
+    margin: 0 0 3.5rem;
+    font-family: var(--titre);
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .savoir-faire { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2.5rem; margin: 0 0 3rem; padding: 0; list-style: none; }
+  .savoir-faire li { border-top: 1px solid var(--trait); padding-top: 1.5rem; }
+  .savoir-faire :global(svg) { color: var(--sauge); }
+  .savoir-faire h3 { margin: 1rem 0 0.5rem; font-size: 0.85rem; }
+  .savoir-faire p { margin: 0; color: var(--discret); font-size: 0.95rem; }
+
+  .surtitre { margin-top: 5rem; }
+  h2 { margin-top: 0; }
   .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
-  .suite { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 3rem; }
+
+  .appel { display: grid; justify-items: center; gap: 1rem; margin-top: 6rem; padding: 4rem 1.25rem; text-align: center; background: var(--papier); box-shadow: var(--ombre); }
+  .appel p { margin: 0.5rem 0 1rem; font-family: var(--titre); font-size: 1.3rem; }
+  .appel-boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .bouton-plein { background: var(--texte); border-color: var(--texte); color: var(--papier); }
+  .bouton-plein:hover { background: var(--sauge); border-color: var(--sauge); }
 
   @media (prefers-reduced-motion: reduce) { .hero video { display: none; } }
 </style>
