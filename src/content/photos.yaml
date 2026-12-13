@@ -1,5 +1,7 @@
-# Une ligne par photo, dans l ordre d affichage.
-# categorie : Photo (par défaut) ou Drone. une: true -> page d accueil.
+# Une ligne par photo, dans l'ordre d'affichage.
+# Les photos d'un même lieu forment un album du portfolio.
+# categorie : Photo (par défaut) ou Drone. une: true -> page d'accueil.
+# couverture: true -> vignette de l'album (sinon la première photo « une », sinon la première).
 
 hk-jonque: { fichier: ./photos/hong-kong/dsc06911.jpg, titre: "Jonque dans la baie", lieu: "Hong Kong", une: true }
 hk-baie-nuit: { fichier: ./photos/hong-kong/dsc06952-2.jpg, titre: "La baie de nuit", lieu: "Hong Kong" }

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  href: string;
+  titre: string;
+  detail: string;
+  image: ImageMetadata | string;
+}
+const { href, titre, detail, image } = Astro.props;
+---
+
+<a class="album" href={href}>
+  <Image
+    src={image}
+    alt=""
+    widths={[400, 800]}
+    sizes="(max-width: 40rem) 100vw, 24rem"
+    width={800}
+    height={600}
+    format="webp"
+    fit="cover"
+  />
+  <span class="titre">{titre}</span>
+  <span class="detail">{detail}</span>
+</a>
+
+<style>
+  .album { display: block; text-decoration: none; }
+  .album img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: opacity 0.2s; }
+  .album:hover img { opacity: 0.85; }
+  .titre { display: block; margin-top: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .detail { font-size: 0.85rem; color: var(--discret); }
+</style>

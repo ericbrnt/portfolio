@@ -20,6 +20,7 @@ const photos = defineCollection({
       lieu: z.string(),
       categorie: z.enum(['Photo', 'Drone']).default('Photo'),
       une: z.boolean().default(false), // true : affichée sur l'accueil
+      couverture: z.boolean().default(false), // true : vignette de l'album du lieu
     }),
 });
 

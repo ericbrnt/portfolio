@@ -29,7 +29,9 @@ npm run dev      # http://localhost:4321
    mon-id: { fichier: ./photos/<lieu>/dsc01234.jpg, titre: "Titre", lieu: "Lieu", categorie: Drone, une: true }
    ```
 
-   `categorie` vaut `Photo` (par défaut) ou `Drone`. `une: true` affiche la photo sur l'accueil.
+   Les photos d'un même `lieu` forment un dossier du portfolio (`/portfolio/<lieu>`), créé automatiquement.
+   `couverture: true` choisit la vignette du dossier. Sinon, c'est la première photo `une`, ou à défaut la première du lieu.
+   `une: true` affiche aussi la photo sur l'accueil. `categorie` vaut `Photo` (par défaut) ou `Drone`.
    L'ordre des lignes donne l'ordre d'affichage.
 
 Le site génère lui-même les versions WebP adaptées au mobile et au bureau.
@@ -43,6 +45,7 @@ mon-id: { youtube: SqtQV5401hI, titre: "Titre", lieu: "Lieu" }
 ```
 
 `youtube` est ce qui suit `youtu.be/` dans le lien de partage (une vidéo non répertoriée convient).
+Les vidéos sont regroupées dans le dossier « Vidéos drone » du portfolio.
 YouTube n'est chargé qu'au clic du visiteur.
 
 ### La vidéo de fond de l'accueil

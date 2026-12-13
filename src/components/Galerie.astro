@@ -23,8 +23,6 @@ const images = await Promise.all(
       data-pswp-width={p.grande.attributes.width}
       data-pswp-height={Math.round(p.grande.attributes.width * p.ratio)}
       data-pswp-srcset={`${p.petite.src} ${p.petite.attributes.width}w, ${p.grande.src} ${p.grande.attributes.width}w`}
-      data-categorie={p.categorie}
-      data-lieu={p.lieu}
       target="_blank"
     >
       <Image
@@ -41,7 +39,6 @@ const images = await Promise.all(
 <style>
   .galerie { columns: 3; column-gap: 0.75rem; }
   .galerie a { display: block; margin-bottom: 0.75rem; break-inside: avoid; }
-  .galerie a[hidden] { display: none; }
   .galerie img { width: 100%; }
   @media (max-width: 48rem) { .galerie { columns: 2; column-gap: 0.5rem; } .galerie a { margin-bottom: 0.5rem; } }
 </style>
@@ -52,7 +49,7 @@ const images = await Promise.all(
 
   const lightbox = new PhotoSwipeLightbox({
     gallery: '.galerie',
-    children: 'a:not([hidden])',
+    children: 'a',
     pswpModule: () => import('photoswipe'),
   });
   lightbox.init();

@@ -38,7 +38,7 @@ const actuel = Astro.url.pathname.replace(/(.)\/$/, '$1');
     <ul>
       {liens.map((lien) => (
         <li>
-          <a href={lien.href} aria-current={lien.href === actuel ? 'page' : undefined}>{lien.titre}</a>
+          <a href={lien.href} aria-current={lien.href === actuel || (lien.href !== '/' && actuel.startsWith(`${lien.href}/`)) ? 'page' : undefined}>{lien.titre}</a>
         </li>
       ))}
     </ul>

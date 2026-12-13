@@ -7,9 +7,8 @@ interface Props {
   youtube: string;
   titre: string;
   lieu?: string;
-  categorie?: string;
 }
-const { youtube, titre, lieu, categorie } = Astro.props;
+const { youtube, titre, lieu } = Astro.props;
 const miniature = await getImage({
   src: `https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg`,
   width: 960,
@@ -18,7 +17,7 @@ const miniature = await getImage({
 });
 ---
 
-<figure class="video" data-lieu={lieu} data-categorie={categorie}>
+<figure class="video">
   <button type="button" class="lecteur" data-youtube={youtube} aria-label={`Lire la vidéo : ${titre}`}>
     <img src={miniature.src} alt="" width="960" height="540" loading="lazy" decoding="async" />
     <span class="lecture" aria-hidden="true"></span>
@@ -28,7 +27,6 @@ const miniature = await getImage({
 
 <style>
   .video { margin: 0; }
-  .video[hidden] { display: none; }
   .lecteur, .video :global(iframe) {
     display: block;
     width: 100%;

@@ -1,0 +1,37 @@
+---
+// Une page par lieu (/portfolio/hong-kong…) et une page pour les vidéos.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Galerie from '../../components/Galerie.astro';
+import Video from '../../components/Video.astro';
+import { tousLesAlbums, toutesLesVideos } from '../../data/contenus';
+
+export const getStaticPaths = (async () => {
+  const albums = await tousLesAlbums();
+  const videos = await toutesLesVideos();
+  return [
+    ...albums.map((a) => ({ params: { album: a.slug }, props: { titre: a.lieu, photos: a.photos, videos: [] } })),
+    ...(videos.length ? [{ params: { album: 'videos' }, props: { titre: 'Vidéos drone', photos: [], videos } }] : []),
+  ];
+}) satisfies GetStaticPaths;
+
+const { titre, photos, videos } = Astro.props;
+---
+
+<Base title={titre}>
+  <a class="retour" href="/portfolio">← Portfolio</a>
+  <h1>{titre}</h1>
+  {photos.length > 0 && <Galerie photos={photos} />}
+  {videos.length > 0 && (
+    <div class="videos">
+      {videos.map((v) => <Video {...v.data} />)}
+    </div>
+  )}
+</Base>
+
+<style>
+  .retour { font-size: 0.9rem; color: var(--discret); text-decoration: none; }
+  .retour:hover { color: var(--texte); }
+  h1 { margin-top: 0.5rem; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+</style>
