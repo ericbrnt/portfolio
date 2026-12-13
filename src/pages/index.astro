@@ -5,7 +5,6 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Galerie from '../components/Galerie.astro';
 import Video from '../components/Video.astro';
-import Logo from '../components/Logo.astro';
 import Icone from '../components/Icone.astro';
 import Porte from '../components/Porte.astro';
 import { site, univers } from '../data/site';
@@ -55,12 +54,6 @@ const posterFpv = existsSync('public/video/fond.jpg') ? '/video/fond.jpg' : imag
       <a class="bouton" href={univers.fpv.href}>Toutes les vidéos FPV <Icone nom="fleche" taille={16} /></a>
     </section>
   )}
-
-  <section class="appel">
-    <Logo taille={48} trait={2.4} />
-    <p>Un projet, un lieu, une idée de vol ?</p>
-    <a class="bouton bouton-plein" href="/contact">Demander un devis <Icone nom="fleche" taille={16} /></a>
-  </section>
 </Base>
 
 <style>
@@ -91,8 +84,4 @@ const posterFpv = existsSync('public/video/fond.jpg') ? '/video/fond.jpg' : imag
   .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
 
   .surtitre { margin-top: 0; }
-  .appel { display: grid; justify-items: center; gap: 1rem; margin-top: 6rem; padding: 4rem 1.25rem; text-align: center; background: var(--papier); box-shadow: var(--ombre); }
-  .appel p { margin: 0.5rem 0 1rem; font-family: var(--titre); font-size: 1.3rem; }
-  .bouton-plein { background: var(--texte); border-color: var(--texte); color: var(--papier); }
-  .bouton-plein:hover { background: var(--sauge); border-color: var(--sauge); }
 </style>

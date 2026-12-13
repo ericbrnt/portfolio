@@ -1,6 +1,6 @@
 # RICO · Portfolio photo & drone
 
-Site vitrine statique en deux univers : **Photo** (dossiers par lieu) et **FPV** (vidéos et vues de drone, en thème sombre), plus prestations, tarifs et demande de devis.
+Site vitrine statique en deux univers : **Photo** (dossiers par lieu) et **FPV** (vidéos et vues de drone, en thème sombre), plus une page À propos.
 
 Construit avec [Astro](https://astro.build) : pas de base de données ni de back-office, les contenus sont des fichiers du dépôt.
 
