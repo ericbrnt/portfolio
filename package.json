@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-rico",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio photo et drone de RICO, site statique Astro.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "photos": "node scripts/preparer-photos.mjs",
+    "video": "node scripts/preparer-video.mjs"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "astro": "^7.5.1",
+    "js-yaml": "^5.6.0",
+    "photoswipe": "^5.4.4",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.3.0"
+  }
+}

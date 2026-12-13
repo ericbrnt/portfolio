@@ -6,8 +6,8 @@ desktop.ini
 # Réglages perso de l'éditeur
 .vscode/
 
-# Photos originales haute définition (trop lourdes pour Git)
-# -> on ne versionne que les versions compressées pour le web
+# Photos originales haute définition (trop lourdes pour Git) :
+# seules les versions allégées de src/content/photos/ sont versionnées.
 originaux/
 
 # Fichiers bruts d'appareil photo
@@ -17,3 +17,13 @@ originaux/
 *.ARW
 *.DNG
 *.RAW
+
+# Astro / Node
+node_modules/
+dist/
+.astro/
+npm-debug.log*
+
+# Variables d'environnement (clés, secrets)
+.env
+.env.*
