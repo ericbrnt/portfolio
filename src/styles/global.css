@@ -1,0 +1,84 @@
+:root {
+  --fond: #f5f3ef; /* à ajuster sur le logo */
+  --texte: #2e3033;
+  --discret: #6d6f73;
+  --trait: #dedad3;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 300; letter-spacing: 0.04em; line-height: 1.25; }
+
+main {
+  flex: 1;
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.texte { max-width: 40rem; margin: 0 auto; }
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+
+.marque {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 400;
+}
+
+.entete nav ul { display: flex; gap: 1.75rem; margin: 0; padding: 0; list-style: none; }
+.entete nav a { text-decoration: none; color: var(--discret); padding: 0.25rem 0; }
+.entete nav a:hover,
+.entete nav a[aria-current='page'] { color: var(--texte); border-bottom: 1px solid currentColor; }
+
+.bouton-menu {
+  display: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--trait);
+  padding: 0.5rem 1rem;
+}
+
+footer { padding: 2rem 1.25rem; text-align: center; font-size: 0.85rem; color: var(--discret); }
+
+@media (max-width: 48rem) {
+  .bouton-menu { display: block; }
+  .entete nav { display: none; width: 100%; }
+  .bouton-menu[aria-expanded='true'] + nav { display: block; }
+  .entete nav ul { flex-direction: column; gap: 0.25rem; }
+  .entete nav a { display: inline-block; padding: 0.5rem 0; }
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--texte);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: background 0.2s, color 0.2s;
+}
+.bouton:hover { background: var(--texte); color: var(--fond); }

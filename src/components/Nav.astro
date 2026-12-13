@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+
+// Le menu se construit à partir des fichiers de src/pages/ :
+//   page .md    -> lignes "title:" et "ordre:" en tête de fichier
+//   page .astro -> ligne "// menu: <ordre> <titre>"
+// Une page sans "ordre" n'apparaît pas dans le menu.
+const sources = import.meta.glob<string>('../pages/*.{astro,md}', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+const liens = Object.entries(sources)
+  .flatMap(([fichier, source]) => {
+    let ordre: string | undefined;
+    let titre: string | undefined;
+    if (fichier.endsWith('.md')) {
+      const entete = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+      ordre = entete.match(/^ordre:\s*(\d+)/m)?.[1];
+      titre = entete.match(/^title:\s*["']?(.*?)["']?\s*$/m)?.[1];
+    } else {
+      [, ordre, titre] = source.match(/^\/\/ menu:\s*(\d+)\s+(.+?)\s*$/m) ?? [];
+    }
+    if (!ordre || !titre) return [];
+    const nom = fichier.split('/').pop()!.replace(/\.(astro|md)$/, '');
+    return [{ titre, ordre: Number(ordre), href: nom === 'index' ? '/' : `/${nom}` }];
+  })
+  .sort((a, b) => a.ordre - b.ordre);
+
+const actuel = Astro.url.pathname.replace(/(.)\/$/, '$1');
+---
+
+<header class="entete">
+  <a class="marque" href="/">{site.nom}</a>
+  <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu">
+    <ul>
+      {liens.map((lien) => (
+        <li>
+          <a href={lien.href} aria-current={lien.href === actuel ? 'page' : undefined}>{lien.titre}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const bouton = document.querySelector('.bouton-menu');
+  bouton?.addEventListener('click', () => {
+    const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+    bouton.setAttribute('aria-expanded', String(!ouvert));
+  });
+</script>
